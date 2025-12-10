@@ -1,0 +1,201 @@
+<%- include('includes/head') %>
+  <%- include('includes/navigation-bar') %>
+
+    <div class="container-fluid py-5">
+
+      <div class="row">
+
+        <!-- ================= SIDEBAR DE PESQUISA ================= -->
+        <div class="col-md-3">
+          <div class="adv-search-card p-3">
+
+            <h4 class="mb-3"><i class="bi bi-funnel"></i> Pesquisa Avançada</h4>
+
+            <form action="/noticia" method="GET">
+
+              <!-- PESQUISA TEXTO (TÍTULO + RESUMO) -->
+              <label class="form-label">Pesquisar</label>
+              <input type="text" name="search" class="form-control adv-input mb-3"
+                placeholder="Pesquisar por título ou resumo..." value="<%= query?.search || '' %>">
+
+              <!-- PUBLICADO -->
+              <label class="form-label">Publicado</label>
+              <select name="publicado" class="form-select adv-input mb-3">
+                <option value="">Todos</option>
+                <option value="sim" <%=query?.publicado=='sim' ? 'selected' : '' %>>Publicado</option>
+                <option value="nao" <%=query?.publicado=='nao' ? 'selected' : '' %>>Não publicado</option>
+              </select>
+
+              <!-- BANNER -->
+              <label class="form-label">Banner Principal</label>
+              <select name="banner" class="form-select adv-input mb-3">
+                <option value="">Todos</option>
+                <option value="sim" <%=query?.banner=='sim' ? 'selected' : '' %>>Banner</option>
+                <option value="nao" <%=query?.banner=='nao' ? 'selected' : '' %>>Não é banner</option>
+              </select>
+
+              <!-- INTERVALO DE DATAS -->
+              <label class="form-label">Data Inicial</label>
+              <input type="date" name="dataInicio" class="form-control adv-input mb-3"
+                value="<%= query?.dataInicio || '' %>">
+
+              <label class="form-label">Data Final</label>
+              <input type="date" name="dataFim" class="form-control adv-input mb-3" value="<%= query?.dataFim || '' %>">
+
+              <!-- BOTÕES -->
+              <div class="d-grid gap-2 mt-4">
+                <button class="btn btn-primary">Filtrar</button>
+                <a href="/noticia" class="btn btn-outline-secondary">Limpar Filtros</a>
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+        <!-- =============== ÁREA DA TABELA =============== -->
+        <div class="col-md-9">
+
+          <!-- TÍTULO + BOTÃO CRIAR -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="text-primary"><i class="bi bi-newspaper me-2"></i> Gestão de Notícias</h1>
+
+            <button type="button" class="btn btn-custom px-4 bg-primary text-white" data-bs-toggle="modal"
+              data-bs-target="#createNoticiaModal">
+              <i class="bi bi-plus-circle me-1"></i> Criar Notícia
+            </button>
+          </div>
+
+          <!-- CARD COM TABELA -->
+          <div class="card p-3">
+            <div class="table-responsive">
+              <table class="table table-striped align-middle text-center">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Imagem</th>
+                    <th>Título</th>
+                    <th>Resumo</th>
+                    <th>Publicado</th>
+                    <th>Banner</th>
+                    <th>Data</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <% noticias.forEach(n=> { %>
+                    <tr>
+                      <td>
+                        <%= n.id %>
+                      </td>
+                      <td>
+                        <% if (n.imagem) { %>
+                          <img src="/uploads/noticias/<%= n.imagem %>" class="rounded" width="70">
+                          <% } else { %>
+                            <span class="text-muted">Sem imagem</span>
+                            <% } %>
+                      </td>
+                      <td>
+                        <%= n.titulo %>
+                      </td>
+                      <td>
+                        <%= n.resumo.substring(0, 50) %>...
+                      </td>
+
+                      <td>
+                        <% if (n.publicado) { %>
+                          <span class="badge bg-success">Sim</span>
+                          <% } else { %>
+                            <span class="badge bg-secondary">Não</span>
+                            <% } %>
+                      </td>
+
+                      <td>
+                        <% if (n.banner_principal) { %>
+                          <span class="badge bg-info">Banner</span>
+                          <% } else { %>
+                            <span class="badge bg-secondary">Não</span>
+                            <% } %>
+                      </td>
+
+                      <td>
+                        <%= n.criado_em.toLocaleDateString() %>
+                      </td>
+
+                      <td>
+                        <button class="btn btn-sm btn-warning me-2" data-bs-toggle="modal"
+                          data-bs-target="#editNoticiaModal-<%= n.id %>">
+                          <i class="bi bi-pencil-square"></i>
+                        </button>
+
+                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                          data-bs-target="#deleteNoticiaModal-<%= n.id %>">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+              </table>
+
+              <!-- Paginação com filtros -->
+              <nav>
+                <ul class="pagination">
+                  <% for(let i=1; i <=totalPages; i++) { %>
+                    <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+                      <a class="page-link" href="/noticia?page=<%= i %>&<%= queryString %>">
+                        <%= i %>
+                      </a>
+                    </li>
+                    <% } %>
+                </ul>
+              </nav>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- Modal criar notícias -->
+    <div class="modal fade" id="createNoticiaModal" tabindex="-1">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>Criar Notícia</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <form action="/noticia/salvar" method="POST" enctype="multipart/form-data">
+
+              <input type="text" name="titulo" class="form-control mb-2" placeholder="Título" required>
+              <textarea name="resumo" class="form-control mb-2" rows="2" placeholder="Resumo"></textarea>
+              <textarea name="conteudo" class="form-control mb-2" rows="5" placeholder="Conteúdo da notícia"></textarea>
+
+              <label class="form-label">Imagem</label>
+              <input type="file" name="imagem" class="form-control mb-3">
+
+              <div class="form-check mb-2">
+                <input type="checkbox" name="publicado" class="form-check-input" checked>
+                <label class="form-check-label">Publicado</label>
+              </div>
+
+              <div class="form-check mb-3">
+                <input type="checkbox" name="banner_principal" class="form-check-input">
+                <label class="form-check-label">Banner Principal</label>
+              </div>
+
+              <div class="d-flex justify-content-end gap-2">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Salvar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <%- include('includes/footer') %>
