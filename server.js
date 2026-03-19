@@ -11,7 +11,7 @@ const { loadMenus, setCurrentPath } = require('./src/middlewares/middlewares');
 
 const app = express();
 
-// Configuração do EJS
+// Configuração do EJS 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'src', 'views'));
 
