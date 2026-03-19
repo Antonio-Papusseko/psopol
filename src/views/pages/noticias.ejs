@@ -1,0 +1,126 @@
+<%- include('../includes/head') %>
+    <%- include('../includes/navigation-bar') %>
+
+        <div class="container my-4 vnx-news-container">
+
+            <div class="row">
+
+                <!-- SIDEBAR DE PESQUISA AVANÇADA -->
+                <div class="col-md-3">
+                    <div class="vnx-news-sidebar shadow-sm p-3">
+                        <h5 class="vnx-news-sidebar-title">Pesquisa Avançada</h5>
+
+                        <form action="/noticias" method="get">
+
+                            <div class="vnx-news-field mb-3">
+                                <label class="vnx-news-label">Pesquisar</label>
+                                <input type="text" name="q" class="vnx-news-input" placeholder="Título ou resumo..."
+                                    value="<%= q || '' %>">
+                            </div>
+
+                            <div class="vnx-news-field mb-3">
+                                <label class="vnx-news-label">Estado</label>
+                                <select name="publicado" class="vnx-news-select">
+                                    <option value="">Todos</option>
+                                    <option value="true" <%=publicado==='true' ?'selected':'' %>>Publicados</option>
+                                    <option value="false" <%=publicado==='false' ?'selected':'' %>>Não publicados
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="vnx-news-field mb-3">
+                                <label class="vnx-news-label">Ordenar por</label>
+                                <select name="ordem" class="vnx-news-select">
+                                    <option value="recente" <%=ordem==='recente' ?'selected':'' %>>Mais recentes
+                                    </option>
+                                    <option value="antigo" <%=ordem==='antigo' ?'selected':'' %>>Mais antigos</option>
+                                </select>
+                            </div>
+
+                            <button class="vnx-news-btn">Pesquisar</button>
+
+                        </form>
+                    </div>
+                </div>
+
+                <!-- LISTAGEM -->
+                <div class="col-md-9">
+                    <h1 class="vnx-news-title mb-4">Todas as Notícias</h1>
+                    <!-- TÍTULO + BOTÃO CRIAR -->
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <button type="button" class="btn btn-custom px-4 bg-primary text-white" data-bs-toggle="modal"
+                            data-bs-target="#createNoticiaModal">
+                            <i class="bi bi-plus-circle me-1"></i> Criar Notícia
+                        </button>
+                        <a href="/noticia" class="btn btn-secondary mt-4">
+                            Editar/eliminar
+                        </a>
+                    </div>
+
+                    <% if (noticias.length===0) { %>
+                        <div class="vnx-news-empty">Nenhuma notícia encontrada.</div>
+                        <% } %>
+
+                            <div class="row g-4">
+                                <% noticias.forEach(n=> { %>
+                                    <div class="col-md-4">
+                                        <a href="/noticia/<%= n.id %>" class="vnx-news-card-title">
+                                        <div class="vnx-news-card">
+
+                                            <% if (n.imagem) { %>
+                                                <img src="/uploads/noticias/<%= n.imagem %>" class="vnx-news-img"
+                                                    alt="<%= n.titulo %>">
+                                                <% } else { %>
+                                                    <img src="/images/no-image.jpg" class="vnx-news-img"
+                                                        alt="Sem imagem">
+                                                    <% } %>
+
+                                                        <div class="vnx-news-body">
+                                                            
+                                                                <%= n.titulo.length> 90 ? n.titulo.substring(0,90) +
+                                                                    "..." : n.titulo %>
+                                                            
+                                                            <p class="vnx-news-summary">
+                                                                <% if (n.resumo) { %>
+                                                                    <%= n.resumo.length> 150 ? n.resumo.substring(0,150)
+                                                                        + "..." : n.resumo %>
+                                                                        <% } else { %>
+                                                                            <em>Sem resumo disponível.</em>
+                                                                            <% } %>
+                                                            </p>
+
+                                                            <small class="vnx-news-date">
+                                                                <i class="bi bi-calendar-event"></i>
+                                                                <%= new Date(n.criado_em).toLocaleDateString("pt-PT") %>
+                                                            </small>
+                                                        </div>
+                                        </div>
+                                        </a>
+                                    </div>
+                                    <% }) %>
+                            </div>
+
+                            <!-- PAGINAÇÃO -->
+                            <div class="vnx-news-pagination d-flex justify-content-center mt-4">
+                                <ul class="pagination">
+
+                                    <% for(let i=1; i <=totalPaginas; i++) { %>
+                                        <li class="page-item <%= i === pagina ? 'active' : '' %>">
+                                            <a class="page-link"
+                                                href="?pagina=<%= i %>&q=<%= q || '' %>&publicado=<%= publicado || '' %>&ordem=<%= ordem || '' %>">
+                                                <%= i %>
+                                            </a>
+                                        </li>
+                                        <% } %>
+
+                                </ul>
+                            </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <%- include('../includes/footer') %>

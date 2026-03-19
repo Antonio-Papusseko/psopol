@@ -1,0 +1,261 @@
+<%- include('../includes/head') %>
+<%- include('../includes/navigation-bar') %>
+
+  <div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="text-primary"><i class="bi bi-list-task me-2"></i>Gestão de Menus</h1>
+      <button type="button" class="btn btn-custom px-4 bg-primary text-white" data-bs-toggle="modal"
+        data-bs-target="#createMenuModal">
+        <i class="bi bi-plus-circle me-1"></i> Adicionar Menu
+      </button>
+    </div>
+
+    <div class="card p-3">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle text-center">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>URL</th>
+              <th>Ícone</th>
+              <th>Ordem</th>
+              <th>Pai</th>
+              <th>Publicado</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% menus.forEach(menu=> { %>
+              <tr>
+                <td>
+                  <%= menu.id %>
+                </td>
+                <td>
+                  <%= menu.titulo %>
+                </td>
+                <td>
+                  <%= menu.url %>
+                </td>
+                <td><i class="<%= menu.icone %>"></i></td>
+                <td>
+                  <%= menu.ordem %>
+                </td>
+                <td>
+                  <%= menu.pai_id || '-' %>
+                </td>
+                <td>
+                  <% if (menu.publicado) { %>
+                    <span class="badge bg-success">Sim</span>
+                    <% } else { %>
+                      <span class="badge bg-secondary">Não</span>
+                      <% } %>
+                </td>
+                <td>
+                  <!-- Botão que abre a modal -->
+                  <a href="#" class="btn btn-sm btn-warning me-2" data-bs-toggle="modal"
+                    data-bs-target="#editMenuModal-<%= menu.id %>">
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+                  <button class="btn btn-sm btn-danger" data-bs-toggle="modal"
+                    data-bs-target="#deleteMenuModal-<%= menu.id %>">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Modal de edição -->
+              <div class="modal fade" id="editMenuModal-<%= menu.id %>" tabindex="-1"
+                aria-labelledby="editMenuModalLabel-<%= menu.id %>" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h5 class="modal-title" id="editMenuModalLabel-<%= menu.id %>">Editar Menu</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                      <form action="/menus/update/<%= menu.id %>" method="POST">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <input type="text" name="titulo" placeholder="Nome" class="form-control mb-2"
+                          value="<%= menu.titulo %>" required>
+                        <input type="text" name="url" class="form-control mb-2" placeholder="URL"
+                          value="<%= menu.url %>">
+                        <input type="text" name="icone" class="form-control mb-2" placeholder="Ícone"
+                          value="<%= menu.icone %>">
+                        <input type="number" name="ordem" class="form-control mb-2" placeholder="Ordem"
+                          value="<%= menu.ordem %>">
+                        <select name="pai_id" class="form-select mb-2">
+                          <option value="">Nenhum</option>
+                          <% menus.forEach(menuPai=> { %>
+                            <option value="<%= menuPai.id %>" <%=menuPai.id===menu.pai_id ? 'selected' : '' %>><%=
+                                menuPai.titulo %>
+                            </option>
+                            <% }) %>
+                        </select>
+                        <div class="form-check mb-2">
+                          <input type="checkbox" name="publicado" id="publicado-<%= menu.id %>" class="form-check-input"
+                            <%=menu.publicado ? 'checked' : '' %>>
+                          <label class="form-check-label" for="publicado-<%= menu.id %>">Publicado</label>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                          <button type="submit" class="btn btn-primary">Salvar</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Modal de exclusão -->
+              <div class="modal fade" id="deleteMenuModal-<%= menu.id %>" tabindex="-1"
+                aria-labelledby="deleteMenuModalLabel-<%= menu.id %>" aria-hidden="true">
+                <div class="modal-dialog modal-sm modal-dialog-centered">
+                  <div class="modal-content">
+                    <div class="modal-header border-0">
+                      <h5 class="modal-title text-danger" id="deleteMenuModalLabel-<%= menu.id %>">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirmar Exclusão
+                      </h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body text-center">
+                      Tem certeza que deseja excluir este menu <b>
+                        <%= menu.titulo %>
+                      </b>?
+                    </div>
+                    <div class="modal-footer justify-content-center border-0">
+                      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Não</button>
+                      <form action="/menus/delete/<%= menu.id %>" method="POST" class="d-inline">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="btn btn-danger btn-sm">Sim</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de criação de menu -->
+  <div class="modal fade" id="createMenuModal" tabindex="-1" aria-labelledby="createMenuModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="createMenuModalLabel">Criar Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <form action="/menus/store" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="row g-3">
+              <!-- Título -->
+              <div class="col-md-6">
+                <label class="form-label">Título <span class="text-danger">*</span></label>
+                <input type="text" name="titulo" class="form-control" placeholder="Digite o título" required>
+              </div>
+
+              <!-- URL -->
+              <div class="col-md-6">
+                <label class="form-label">URL</label>
+                <input type="text" name="url" class="form-control" placeholder="/exemplo">
+              </div>
+
+              <!-- Ícone -->
+              <div class="col-md-6">
+                <label class="form-label">Ícone</label>
+                <div class="input-group">
+                  <input type="text" name="icone" class="form-control" placeholder="ex: bi-house">
+                  <span class="input-group-text">
+                    <i class="bi bi-house"></i>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Ordem -->
+              <div class="col-md-6">
+                <label class="form-label">Ordem</label>
+                <input type="number" name="ordem" class="form-control" value="0">
+              </div>
+
+              <!-- Menu Pai -->
+              <div class="col-md-6">
+                <label class="form-label">Menu Pai</label>
+                <select name="pai_id" class="form-select">
+                  <option value="">Nenhum</option>
+                  <% menus.forEach(m=> { %>
+                    <option value="<%= m.id %>">
+                      <%= m.titulo %>
+                    </option>
+                    <% }) %>
+                </select>
+              </div>
+
+              <!-- Publicado -->
+              <div class="col-md-6 d-flex align-items-center">
+                <div class="form-check mt-2">
+                  <input class="form-check-input" type="checkbox" name="publicado" id="publicado" checked>
+                  <label class="form-check-label" for="publicado">Publicado</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Salvar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="table">
+    <% menus.forEach(m=> { %>
+
+      <!-- Modal de Edição -->
+      <div class="modal fade" id="editMenuModal-<%= m.id %>" tabindex="-1"
+        aria-labelledby="editMenuModalLabel-<%= m.id %>" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="editMenuModalLabel-<%= m.id %>">Editar Menu</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+            <div class="modal-body">
+              <form action="/menus/update/<%= m.id %>" method="POST">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input type="text" name="titulo" value="<%= m.titulo %>" class="form-control mb-2" required>
+                <input type="text" name="url" value="<%= m.url %>" class="form-control mb-2">
+                <input type="text" name="icone" value="<%= m.icone %>" class="form-control mb-2">
+                <input type="number" name="ordem" value="<%= m.ordem %>" class="form-control mb-2">
+                <select name="pai_id" class="form-select mb-2">
+                  <option value="">Nenhum</option>
+                  <% menus.forEach(menuPai=> { %>
+                    <option value="<%= menuPai.id %>" <%=menuPai.id===m.pai_id ? 'selected' : '' %>><%= menuPai.titulo
+                        %>
+                    </option>
+                    <% }) %>
+                </select>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" name="publicado" id="publicado-<%= m.id %>"
+                    <%=m.publicado ? 'checked' : '' %>>
+                  <label class="form-check-label" for="publicado-<%= m.id %>">Publicado</label>
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+  </table>
+  <%- include('../includes/footer') %>

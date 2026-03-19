@@ -1,0 +1,154 @@
+/* =====================
+   ÁREA EXCLUSIVA VYNEX NEWS
+   ===================== */
+
+.vnx-news-container {}
+
+.vnx-news-sidebar {
+    background: #ffffff;
+    border-radius: 12px;
+    position: sticky;
+    top: 100px;
+    border: 1px solid #ddd;
+}
+
+.vnx-news-sidebar-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.vnx-news-field {}
+
+.vnx-news-label {
+    font-size: 14px;
+    color: #444;
+}
+
+.vnx-news-input,
+.vnx-news-select {
+    width: 100%;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+}
+
+.vnx-news-btn {
+    width: 100%;
+    background: #0061f2;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.vnx-news-btn:hover {
+    background: #004fcc;
+}
+
+/* CARD DE NOTÍCIAS */
+.vnx-news-card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e1e1e1;
+    background: #fff;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.vnx-news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+}
+
+.vnx-news-img {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.vnx-news-body {
+    padding: 15px;
+}
+
+.vnx-news-card-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #0a0a0a;
+    text-decoration: none;
+}
+
+.vnx-news-card-title:hover {
+    color: #0061f2;
+}
+
+.vnx-news-summary {
+    font-size: 14px;
+    color: #555;
+    margin-top: 8px;
+}
+
+.vnx-news-date {
+    font-size: 13px;
+    color: #777;
+}
+
+/* PAGINAÇÃO */
+.vnx-news-pagination .page-item.active .page-link {
+    background-color: #0061f2;
+    border-color: #0061f2;
+}
+
+.vnx-news-empty {
+    padding: 20px;
+    background: #fafafa;
+    border-left: 4px solid #0061f2;
+    border-radius: 6px;
+}
+
+.btn-all-news {
+    display: inline-block;
+    background: #0061f2;
+    color: #fff;
+    padding: 12px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: .3s ease;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-all-news:hover {
+    background: #004fcc;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+
+/* SIDEBAR NOVA — Classes exclusivas views ger-noticias*/
+.adv-search-card {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    border-left: 4px solid #0d6efd;
+}
+
+.adv-search-card h4 {
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+.adv-input {
+    border-radius: 6px;
+    border: 1px solid #ced4da !important;
+    padding: 8px 12px;
+    transition: border-color .2s;
+}
+
+.adv-input:focus {
+    border-color: #0d6efd !important;
+    box-shadow: none;
+}

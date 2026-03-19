@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # psopol
 SOPOL – Website Institucional  Este projeto é um website institucional moderno desenvolvido para a SOPOL – Sociedade Poligráfica, S.A.R.L., com backend em Node.js, focado na apresentação dos serviços de impressão e portfólio de projetos.
 
@@ -75,3 +76,7 @@ Status
 Interface concluída
 Backend em desenvolvimento / integração contínua
 Preparado para futuras melhorias como CMS, autenticação e painel administrativo
+=======
+# projeto-portal
+Projeto Portal  Um portal administrativo desenvolvido em Node.js para gerenciamento de notícias, banners, usuários, menus e filtros avançados de pesquisa.    O sistema permite controle de acesso por usuário, upload de imagens e interface moderna para administração do conteúdo.
+>>>>>>> 0815158 (Initial commit)

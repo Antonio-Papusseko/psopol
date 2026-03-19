@@ -1,0 +1,11 @@
+# Ignorar dependências
+node_modules/
+
+# Ignorar variáveis de ambiente
+.env
+
+# (Opcional) Ignorar logs
+*.log
+
+# (Opcional) Ignorar arquivos temporários do sistema
+.DS_Store

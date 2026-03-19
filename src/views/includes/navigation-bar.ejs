@@ -1,0 +1,177 @@
+<div class="top-bar text-light">
+  <div class="container d-flex justify-content-between align-items-center">
+    <!-- Links rápidos -->
+    <div class="top-links">
+      <a href="#" class="text-light me-3 small"><%= t.links.interesse %></a>
+      <a href="#" class="text-light me-3 small"><%= t.links.denuncias %></a>
+      <a href="#" class="text-light me-3 small"><%= t.links.recrutamento %></a>
+      <a href="#" class="text-light small"><%= t.links.fale %></a>
+    </div>
+
+    <!-- Seleção de idioma -->
+    <div class="language-selector">
+      <a href="?lang=pt" class="text-light small me-2">PT</a>
+      <a href="?lang=en" class="text-light small me-2">EN</a>
+      <a href="?lang=es" class="text-light small me-2">ES</a>
+      <a href="?lang=fr" class="text-light small me-2">FR</a>
+      <a href="?lang=zh" class="text-light small">ZH</a>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/"><img src="/assets/img/logo-head.png" alt="Logo" width="">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <% const mainMenus=menus.filter(m=> !m.pai_id);
+                    const getSubmenus = (parentId) => menus.filter(m => m.pai_id === parentId);
+                    %>
+
+                    <% mainMenus.forEach(menu=> {
+                        const submenus = getSubmenus(menu.id);
+                        %>
+                        <% if (submenus.length> 0) { %>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="menu<%= menu.id %>" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <%= menu.titulo %>
+                                </a>
+                                <ul class="dropdown-menu custom-dropdown" aria-labelledby="menu<%= menu.id %>">
+                                    <% submenus.forEach(sub=> {
+                                        const childMenus = getSubmenus(sub.id);
+                                        %>
+                                        <% if (childMenus.length> 0) { %>
+                                            <li class="dropdown-submenu">
+                                                <a href="#" class="dropdown-item has-arrow">
+                                                    <%= sub.titulo %>
+                                                </a>
+                                                <ul class="dropdown-menu custom-dropdown">
+                                                    <% childMenus.forEach(child=> { %>
+                                                        <li><a class="dropdown-item" href="<%= child.url %>">
+                                                                <%= child.titulo %>
+                                                            </a></li>
+                                                        <% }) %>
+                                                </ul>
+                                            </li>
+                                            <% } else { %>
+                                                <li><a class="dropdown-item" href="<%= sub.url %>">
+                                                        <%= sub.titulo %>
+                                                    </a></li>
+                                                <% } %>
+                                    <% }) %>
+                                </ul>
+                            </li>
+                            <% } else { %>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="<%= menu.url %>">
+                                        <%= menu.titulo %>
+                                    </a>
+                                </li>
+                                <% } %>
+                                    <% }) %>
+                            <li class="navitem">
+
+                                <% if (!currentPath.startsWith('/menus')) { %>
+                                    <a type="button" href="/menus"
+                                        class="btn btn-custom px-4 bg-primary text-white">
+                                        <i class="bi bi-gear-fill me-1"></i> Gerenciar Menu
+                                    </a>
+                                    <% } %>
+                            </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Modal de Login -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Cabeçalho -->
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalLabel">Acessar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <!-- Corpo -->
+            <div class="modal-body">
+                <form action="/login" method="POST" novalidate>
+                    
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Usuário</label>
+                        <input type="text" class="form-control" id="email" name="email" placeholder="Digite seu usuário"
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Senha</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="password" name="password"
+                                placeholder="Digite sua senha" required>
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword"
+                                aria-label="Mostrar senha">
+                                <i class="bi bi-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary">Entrar</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal criar notícias -->
+<div class="modal fade" id="createNoticiaModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>Criar Notícia</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form action="/noticia/salvar" method="POST" enctype="multipart/form-data">
+
+          <input type="text" name="titulo" class="form-control mb-2" placeholder="Título" required>
+          <textarea name="resumo" class="form-control mb-2" rows="2" placeholder="Resumo"></textarea>
+          <textarea name="conteudo" class="form-control mb-2" rows="5" placeholder="Conteúdo da notícia"></textarea>
+
+          <label class="form-label">Imagem</label>
+          <input type="file" name="imagem" class="form-control mb-3">
+
+          <div class="form-check mb-2">
+            <input type="checkbox" name="publicado" class="form-check-input" checked>
+            <label class="form-check-label">Publicado</label>
+          </div>
+
+          <div class="form-check mb-3">
+            <input type="checkbox" name="banner_principal" class="form-check-input">
+            <label class="form-check-label">Banner Principal</label>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

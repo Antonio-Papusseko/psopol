@@ -1,0 +1,175 @@
+<%- include('../includes/head') %>
+<%- include('../includes/navigation-bar') %>
+<style>
+    /* Página interna */
+.noticia-page {
+    margin-top: 40px;
+}
+
+/* Conteúdo principal */
+.titulo-noticia {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.img-noticia {
+    border-radius: 14px;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.conteudo-noticia {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+/* SIDEBAR */
+.sidebar-relacionados {
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 100px;
+}
+
+.titulo-sidebar {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Cartões relacionados */
+.rel-card {
+    display: flex;
+    gap: 15px;
+    text-decoration: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fafafa;
+    transition: all .3s ease;
+    border: 1px solid #eee;
+}
+
+.rel-card:hover {
+    background: #e9f0ff;
+    transform: translateY(-4px);
+}
+
+.rel-card-img {
+    width: 120px;
+    height: 80px;
+    overflow: hidden;
+    border-radius: 10px 0 0 10px;
+}
+
+.rel-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rel-card-body h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.rel-card-body p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar-relacionados {
+        margin-top: 40px;
+        position: relative;
+        top: 0;
+    }
+    
+    .rel-card {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .rel-card-img {
+        width: 100%;
+        height: 160px;
+        border-radius: 12px 12px 0 0;
+    }
+}
+
+</style>
+<div class="container py-5">
+<section class="noticia-page container py-5">
+
+    <div class="row">
+
+        <!-- Conteúdo principal -->
+        <div class="col-lg-8">
+
+            <article class="noticia-conteudo">
+
+                <h1 class="titulo-noticia mb-3"><%= noticia.titulo %></h1>
+
+                <% if (noticia.imagem) { %>
+                    <img src="/uploads/noticias/<%= noticia.imagem %>" 
+                         class="img-fluid img-noticia mb-4" 
+                         alt="<%= noticia.titulo %>">
+                <% } %>
+
+                <p class="resumo-noticia lead mb-4">
+                    <%= noticia.resumo %>
+                </p>
+
+                <div class="conteudo-noticia mb-5">
+                    <%= noticia.conteudo %>
+                </div>
+
+                <a href="/noticia" class="btn btn-secondary mt-4">
+                    ← Voltar para notícias
+                </a>
+
+            </article>
+
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <aside class="sidebar-relacionados">
+
+                <h3 class="titulo-sidebar">Relacionados</h3>
+
+                <% if (relacionados && relacionados.length > 0) { %>
+
+                    <% relacionados.forEach(rel => { %>
+                        <a href="/noticia/<%= rel.id %>" class="rel-card d-block mb-4">
+                            <div class="rel-card-img">
+                                <img src="/uploads/noticias/<%= rel.imagem %>" alt="<%= rel.titulo %>">
+                            </div>
+                            <div class="rel-card-body">
+                                <h4><%= rel.titulo %></h4>
+                                <p><%= rel.resumo.substring(0, 90) %>...</p>
+                            </div>
+                        </a>
+                    <% }) %>
+
+                <% } else { %>
+
+                    <p class="text-muted">Nenhuma notícia relacionada disponível.</p>
+
+                <% } %>
+
+            </aside>
+        </div>
+
+    </div>
+
+</section>
+</div>
+<%- include('../includes/footer') %>

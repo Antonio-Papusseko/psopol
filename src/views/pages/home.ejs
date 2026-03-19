@@ -1,0 +1,135 @@
+<%- include('../includes/head') %>
+    <%- include('../includes/navigation-bar') %>
+
+        <!-- Banner_principal -->
+        <section class="modern-banner">
+            <div class="modern-banner-overlay"></div>
+
+            <div id="modernCarousel" class="carousel slide" data-bs-ride="carousel">
+
+                <!-- Indicadores / dots -->
+                <div class="carousel-indicators">
+                    <% noticiasCarousel.forEach((_, index)=> { %>
+                        <button type="button" data-bs-target="#modernCarousel" data-bs-slide-to="<%= index %>"
+                            class="<%= index === 0 ? 'active' : '' %>"
+                            aria-current="<%= index === 0 ? 'true' : 'false' %>"
+                            aria-label="Slide <%= index + 1 %>"></button>
+                        <% }) %>
+                </div>
+
+                <!-- Slides -->
+                <div class="carousel-inner">
+                    <% noticiasCarousel.forEach((noticia, index)=> { %>
+                        <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                            <img src="/uploads/noticias/<%= noticia.imagem %>" class="d-block w-100"
+                                alt="<%= noticia.titulo %>">
+                            <div
+                                class="carousel-caption d-flex flex-column justify-content-center align-items-start text-start">
+                                <h2 class="modern-title">
+                                    <%= noticia.titulo %>
+                                </h2>
+                                <p class="modern-subtitle">
+                                    <%= noticia.resumo %>
+                                </p>
+                                <a href="/noticia/<%= noticia.id %>" class="modern-btn">LER MAIS</a>
+                            </div>
+                        </div>
+                        <% }) %>
+                </div>
+
+                <!-- Controles -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#modernCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#modernCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Btn de gerenciamento de noticias -->
+        <a type="button" href="/noticia" class="btn btn-custom px-4 bg-primary text-white mt-3 m-3">
+            <i class="bi bi-gear-fill me-1"></i> Gerenciar noticias e banners
+        </a>
+
+        <section class="agt-news-section container my-5">
+            <h2 class="news-title mb-4">NOTÍCIAS</h2>
+            <div class="row">
+
+                <!-- ESQUERDA — Lista -->
+                <div class="col-md-4">
+                    <% noticiasPublicadas.slice(1, 3).forEach(n=> { %>
+                        <div class="news-item mb-4">
+                            <img src="/uploads/noticias/<%= n.imagem %>" class="news-thumb" alt="<%= n.titulo %>">
+                            <p class="news-category">
+                                <%= n.categoria || 'VYNEX' %> - <%= new Date(n.criado_em).toLocaleDateString() %>
+                            </p>
+                            <a href="/noticia/<%= n.id %>" class="news-link">
+                                <%= n.titulo.length> 100 ? n.titulo.substring(0, 100) + "..." : n.titulo %>
+                            </a>
+                        </div>
+                        <% }) %>
+                </div>
+
+                <!-- CENTRO — Destaque principal -->
+                <div class="col-md-5">
+                    <% const destaque=noticiasPublicadas[0]; %>
+                        <% if (destaque) { %>
+                            <div class="news-featured">
+                                <img src="/uploads/noticias/<%= destaque.imagem %>" class="news-featured-img"
+                                    alt="<%= destaque.titulo %>">
+
+                                <div class="news-featured-content">
+                                    <p class="news-featured-category">
+                                        <%= destaque.categoria || 'Sem categoria' %> -
+                                            <%= new Date(destaque.criado_em).toLocaleDateString() %>
+                                    </p>
+                                    <h3 class="news-featured-title">
+                                        <%= destaque.titulo %>
+                                    </h3>
+                                    <p class="news-featured-desc">
+                                        <%= destaque.resumo %>
+                                    </p>
+
+                                    <a href="/noticia/<%= destaque.id %>" class="news-btn">LER MAIS</a>
+                                </div>
+                            </div>
+                            <% } %>
+                </div>
+
+                <!-- DIREITA — Vídeos / Destaques -->
+                <div class="col-md-3">
+                    <div class="news-right-box">
+                        <h4 class="right-title">PUBLICIDADES</h4>
+
+                        <div class="right-video-box">
+                            <img src="/assets/images/no-video.png" class="right-video-thumb" alt="Vídeo em destaque">
+                            <p class="right-video-title">Vídeos em Destaque</p>
+                        </div>
+
+                        <div class="youtube-subscribe mt-3">
+                            <a href="https://youtube.com" target="_blank">
+                                <img src="/assets/images/youtube-subscribe.png" class="yt-btn" alt="YouTube Subscribe">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BOTÃO "VER TODAS AS NOTÍCIAS" -->
+        <div class="container text-center my-4">
+            <a href="/noticias" class="btn-all-news">
+                VER TODAS AS NOTÍCIAS
+            </a>
+        </div>
+
+        <!-- Include do rodapé -->
+        <%- include('../includes/footer') %>
+            </body>
+
+            </html>
